@@ -80,7 +80,7 @@ figure {
   margin: 0;
 }
 .wrap {
-  width: min(calc(100% - var(--gutter)*2), 1580px);
+  width: min(calc(100% - var(--gutter) * 2), 1580px);
   margin-inline: auto;
 }
 .sr-only,
@@ -699,7 +699,7 @@ dialog::backdrop {
   text-underline-offset: 3px;
 }
 .detail-page .container {
-  width: min(calc(100% - var(--gutter)*2), 1000px);
+  width: min(calc(100% - var(--gutter) * 2), 1000px);
   margin: 0 auto;
 }
 .back-link {
