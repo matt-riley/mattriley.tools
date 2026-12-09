@@ -13,29 +13,26 @@ if [ -n "$auth_token" ]; then
   mv "$HOME/.npmrc.tmp" "$HOME/.npmrc"
 fi
 pnpm install
-# Playwright browser binaries (mobile-layout tests). Idempotent on reruns.
-# ponytail: --with-deps installs OS libs needed headless on Linux CI runners.
-if [ "$CI" = "true" ]; then
-  pnpm exec playwright install --with-deps chromium webkit
-else
-  pnpm exec playwright install chromium webkit
-fi
 """
+
+[tasks.install-browsers]
+depends = ["install"]
+description = "Install Chromium and WebKit for local browser tests"
+run = "pnpm exec playwright install chromium webkit"
 
 [tasks.build]
 depends = ["install"]
 description = "Build the app"
 run = "pnpm run build"
 
-# Run both suites: vitest (data/source contracts) then Playwright (mobile layout).
-# CI runs this single `mise run test`; it builds + serves dist for Playwright itself.
+# Run both suites locally. CI runs them in the matching Playwright image.
 [tasks.test]
-depends = ["install"]
+depends = ["install-browsers"]
 description = "Run unit (vitest) and mobile-layout (Playwright) tests"
 run = "pnpm run test && pnpm run test:mobile"
 
 [tasks.test-mobile]
-depends = ["install"]
+depends = ["install-browsers"]
 description = "Run only the Playwright mobile-layout tests (builds + serves dist first)"
 run = "pnpm run test:mobile"
 

@@ -101,6 +101,7 @@ pnpm build              # Run astro check and build static output
 pnpm preview            # Preview the production build locally
 pnpm lint               # Run oxlint across src/, scripts/, and tests/
 pnpm test               # Run the Vitest suite
+mise run test-mobile    # Install local browsers and run mobile layout tests
 pnpm format             # Format the repository with oxfmt
 pnpm format:check       # Verify formatting
 ```
