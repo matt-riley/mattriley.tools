@@ -130,7 +130,7 @@ const jsonld = {
           {plates.map((p, i) => (
             <a class="plate-card" href={`/${p.route}/${p.id}/`} data-open={p.id}>
               <div class="thumb">
-                <img src={p.image} alt={p.alt} width="840" height="540" loading="eager" />
+                <img src={p.image} alt={p.alt} width="1536" height="1024" loading="lazy" />
                 <span class="plate-tab">Pl. {folio(i + 1)}</span>
               </div>
               <div class="card-heading">

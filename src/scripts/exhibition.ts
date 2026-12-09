@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Plate } from "../data/exhibition";
-import { drawProof, impressions } from "./proof";
+import { drawProof, impressions, loadProofFonts } from "./proof";
 
 gsap.registerPlugin(ScrollTrigger);
 const one = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -239,7 +239,7 @@ function prepareStudio(dialog: HTMLDialogElement) {
     dialog.showModal();
     document.documentElement.classList.add("proof-open");
     try {
-      const [img] = await Promise.all([loadImage(p), document.fonts.load("36px Anton")]);
+      const [img] = await Promise.all([loadImage(p), loadProofFonts()]);
       if (ticket !== loadTicket || !dialog.open) return;
       readyImage = img;
       updateProof(true);
