@@ -1,0 +1,42 @@
+{
+  "agit": {
+    "audio": 26.48,
+    "duration": 27.98,
+    "scenes": [0, 7.26, 12.46, 19.52]
+  },
+  "crap": {
+    "audio": 28.88,
+    "duration": 30.38,
+    "scenes": [0, 8.16, 15.06, 22.54]
+  },
+  "deadwood": {
+    "audio": 30.08,
+    "duration": 31.58,
+    "scenes": [0, 9, 15.28, 21.84]
+  },
+  "hopt": {
+    "audio": 25.68,
+    "duration": 27.18,
+    "scenes": [0, 5.78, 13.48, 21.02]
+  },
+  "mediacreator": {
+    "audio": 27.04,
+    "duration": 28.54,
+    "scenes": [0, 7.24, 12.8, 19.18]
+  },
+  "newbrew": {
+    "audio": 26.72,
+    "duration": 28.22,
+    "scenes": [0, 7.18, 14.12, 19.9]
+  },
+  "panda": {
+    "audio": 28.48,
+    "duration": 29.98,
+    "scenes": [0, 6.24, 14.02, 21.34]
+  },
+  "skill-eval": {
+    "audio": 29.76,
+    "duration": 31.26,
+    "scenes": [0, 7.34, 15.1, 21.74]
+  }
+}

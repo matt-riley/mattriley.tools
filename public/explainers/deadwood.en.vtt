@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.240
+After a refactor, it's easy to
+
+00:00:02.240 --> 00:00:05.010
+leave behind files, exports and dependencies.
+
+00:00:05.940 --> 00:00:08.110
+Deadwood helps you find the ones that look unused.
+
+00:00:09.100 --> 00:00:11.960
+Run Deadwood from the project root and switch to text
+
+00:00:11.960 --> 00:00:14.550
+output for a report you can read in the terminal.
+
+00:00:15.380 --> 00:00:17.410
+Before deleting a file, trace it.
+
+00:00:18.020 --> 00:00:19.840
+Deadwood can show how that file relates
+
+00:00:19.840 --> 00:00:21.270
+to the rest of the project.
+
+00:00:21.940 --> 00:00:24.260
+Use production mode to focus on what ships.
+
+00:00:24.260 --> 00:00:27.100
+Review the findings against how your app
+
+00:00:27.100 --> 00:00:29.960
+loads code, then decide what to remove.

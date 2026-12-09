@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.770
+You've got a change ready for review.
+
+00:00:02.340 --> 00:00:04.320
+Panda is a coding agent harness you
+
+00:00:04.320 --> 00:00:05.750
+can work with from the terminal.
+
+00:00:06.340 --> 00:00:08.090
+Run Panda with a review prompt.
+
+00:00:08.760 --> 00:00:11.180
+In an interactive terminal, it sends the prompt
+
+00:00:11.180 --> 00:00:13.690
+and stays open so you can ask follow-ups.
+
+00:00:14.120 --> 00:00:17.150
+Pick a finding and ask where the behaviour is tested.
+
+00:00:17.740 --> 00:00:20.850
+Replies and tool activity stream into the same session.
+
+00:00:21.440 --> 00:00:24.990
+When you come back, use continue to reopen the latest session.
+
+00:00:25.620 --> 00:00:28.360
+You can keep working from the conversation you already had.

@@ -1,0 +1,210 @@
+{
+  "agit": {
+    "title": "Trace an agent edit",
+    "accent": "teal",
+    "steps": [
+      [
+        "Trace an agent edit",
+        "Which step changed this file?",
+        "An agent changed a file, and now you need to know which step did it. Agit records the work as it happens."
+      ],
+      [
+        "Start recording",
+        "agit init",
+        "Run agit init in your repository to set up capture for your supported agent."
+      ],
+      [
+        "Follow the trail",
+        "agit timeline\nagit recall --path src/main.zig",
+        "Open the timeline to see recent steps. Then use recall with a file path to find the work that touched it."
+      ],
+      [
+        "Inspect the change",
+        "agit diff <step>",
+        "Pick a step and run agit diff. Now you can see exactly what changed between that step and its parent."
+      ]
+    ]
+  },
+  "crap": {
+    "title": "Find risky code changes",
+    "accent": "orange",
+    "steps": [
+      [
+        "Find risky code changes",
+        "Where should the next test go?",
+        "You've changed a few functions. Which one needs another test? Crap combines complexity and coverage to help you decide."
+      ],
+      [
+        "Feed it real coverage",
+        "crap src/ --coverage lcov.info",
+        "Pass in your test coverage report. A function with lots of paths and little coverage rises up the list."
+      ],
+      [
+        "Focus on your branch",
+        "crap src/ --coverage lcov.info \\\n    --diff main...HEAD --format text",
+        "Add a git diff range to focus on functions this branch changed. The text format makes the results easier to scan."
+      ],
+      [
+        "Start with the riskiest path",
+        "High complexity + low coverage",
+        "Start with the highest scores. Open those functions and look for branches your tests haven't exercised yet."
+      ]
+    ]
+  },
+  "deadwood": {
+    "title": "Find what you can remove",
+    "accent": "violet",
+    "steps": [
+      [
+        "Find what you can remove",
+        "Does anything still use this?",
+        "After a refactor, it's easy to leave behind files, exports and dependencies. Deadwood helps you find the ones that look unused."
+      ],
+      [
+        "Scan the repository",
+        "deadwood . --format text",
+        "Run Deadwood from the project root and switch to text output for a report you can read in the terminal."
+      ],
+      [
+        "Trace a candidate",
+        "deadwood . --trace-file src/service.ts",
+        "Before deleting a file, trace it. Deadwood can show how that file relates to the rest of the project."
+      ],
+      [
+        "Review the production view",
+        "deadwood . --production",
+        "Use production mode to focus on what ships. Review the findings against how your app loads code, then decide what to remove."
+      ]
+    ]
+  },
+  "hopt": {
+    "title": "Browse The Hoptimist",
+    "accent": "orange",
+    "steps": [
+      [
+        "Browse The Hoptimist",
+        "From terminal to beer list",
+        "Curious what's new at The Hoptimist? Hopt lets you browse the beer shop right from your terminal."
+      ],
+      [
+        "Open the shop",
+        "hopt",
+        "Run hopt and choose Latest for recent additions, or Categories if you already know the style you're after."
+      ],
+      [
+        "Look through the list",
+        "↑ ↓  Move\n n   Next page\n p   Previous page",
+        "Move with the arrow keys. Press N or P to turn pages, then Enter on a beer to see its details."
+      ],
+      [
+        "Open the product page",
+        "Product details → Store page",
+        "Read the description in the terminal, then follow the store link when you find something you fancy."
+      ]
+    ]
+  },
+  "mediacreator": {
+    "title": "Generate a file from a prompt",
+    "accent": "violet",
+    "steps": [
+      [
+        "Generate a file from a prompt",
+        "From an idea to fox.png",
+        "Say you need an image of a fox in the snow. Media Creator sends the prompt and saves the result to your disk."
+      ],
+      [
+        "Pick a provider and model",
+        "mediacreator list --provider fal \\\n    --search flux --category text-to-image",
+        "Start by listing image models. You can search the catalog without an API key."
+      ],
+      [
+        "Run the prompt",
+        "mediacreator generate --provider fal \\\n    --model fal-ai/flux/dev \\\n    --prompt 'A red fox in the snow' \\\n    --output ./fox.png",
+        "Once your provider key is set, give generate the model, your prompt and an output path."
+      ],
+      [
+        "Keep the file",
+        "./fox.png",
+        "Open the file when the job finishes. When you switch between Fal and Kie, you can keep the same prompt and output flags."
+      ]
+    ]
+  },
+  "newbrew": {
+    "title": "See what’s new in Homebrew",
+    "accent": "teal",
+    "steps": [
+      [
+        "See what’s new in Homebrew",
+        "What landed this week?",
+        "Want to see what Homebrew added this week? Newbrew gives you a list of recent formula additions right in your terminal."
+      ],
+      [
+        "Choose a time window",
+        "newbrew --days 7 --limit 100",
+        "Set the window to seven days. The list shows names and descriptions so you can see what catches your eye."
+      ],
+      [
+        "Follow a formula",
+        "↑ ↓    Browse\nEnter  Open homepage\nr      Refresh",
+        "Move through the list with the arrow keys, and press Enter to open the selected formula's homepage."
+      ],
+      [
+        "Take the list into a script",
+        "newbrew --days 7 --json",
+        "If you'd rather process that same list in a script, add the JSON flag and pipe the result into your own tool."
+      ]
+    ]
+  },
+  "panda": {
+    "title": "Review a change from the terminal",
+    "accent": "teal",
+    "steps": [
+      [
+        "Review a change from the terminal",
+        "From a diff to a follow-up",
+        "You've got a change ready for review. Panda is a coding agent harness you can work with from the terminal."
+      ],
+      [
+        "Start with a prompt",
+        "panda \"Review this change\"",
+        "Run Panda with a review prompt. In an interactive terminal, it sends the prompt and stays open so you can ask follow-ups."
+      ],
+      [
+        "Ask about a finding",
+        "Where is this behaviour tested?",
+        "Pick a finding and ask where the behaviour is tested. Replies and tool activity stream into the same session."
+      ],
+      [
+        "Pick it up again",
+        "panda --continue",
+        "When you come back, use continue to reopen the latest session. You can keep working from the conversation you already had."
+      ]
+    ]
+  },
+  "skill-eval": {
+    "title": "Test an agent skill",
+    "accent": "violet",
+    "steps": [
+      [
+        "Test an agent skill",
+        "Did that edit make it better?",
+        "You rewrote an agent skill. How do you know it helped? Skill eval lets you run examples and review the results."
+      ],
+      [
+        "Write a representative example",
+        "skill-eval init\nevals/evals.json",
+        "Start with init. It scaffolds an eval file where you can add a prompt that represents something users actually ask."
+      ],
+      [
+        "Run, grade, benchmark",
+        "skill-eval loop",
+        "Run the evaluation loop. It runs your examples, grades the outputs and produces a benchmark."
+      ],
+      [
+        "Review what happened",
+        "skill-eval report",
+        "Open the HTML report and look at which examples passed or failed. Then use what you learned to decide what to change next."
+      ]
+    ]
+  }
+}

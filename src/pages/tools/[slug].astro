@@ -1,7 +1,9 @@
 ---
 import CatalogDetail from "../../components/CatalogDetail.astro";
+import ToolExplainer from "../../components/ToolExplainer.astro";
 import { generatedAt, tools } from "../../data/tools.generated";
 import { formatSeoDescription, formatSeoTitle } from "../../utils/seo";
+import stories from "../../../video/explainers/stories.json";
 
 export function getStaticPaths() {
   return tools.map((tool) => ({
@@ -11,6 +13,9 @@ export function getStaticPaths() {
 }
 
 const { tool } = Astro.props;
+const explainer = Object.hasOwn(stories, tool.slug)
+  ? stories[tool.slug as keyof typeof stories]
+  : undefined;
 const jsonld = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -45,6 +50,10 @@ const jsonld = {
   readme={tool.readme}
   ogType="article"
 >
+  <Fragment slot="explainer">
+    {explainer && <ToolExplainer slug={tool.slug} title={explainer.title} steps={explainer.steps} />}
+  </Fragment>
+
   <Fragment slot="metadata">
     <div><span class="key">Version:</span> <span class="value">{tool.version}</span></div>
     <div><span class="key">Binaries:</span> <span class="value">{Number(tool.binaryNames.length)}</span></div>

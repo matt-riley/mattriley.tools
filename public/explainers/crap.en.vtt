@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.410
+You've changed a few functions.
+
+00:00:02.160 --> 00:00:03.410
+Which one needs another test?
+
+00:00:04.220 --> 00:00:07.670
+Crap combines complexity and coverage to help you decide.
+
+00:00:08.260 --> 00:00:09.890
+Pass in your test coverage report.
+
+00:00:10.680 --> 00:00:12.380
+A function with lots of paths and
+
+00:00:12.380 --> 00:00:14.450
+little coverage rises up the list.
+
+00:00:15.160 --> 00:00:16.400
+Add a git diff range to
+
+00:00:16.400 --> 00:00:18.550
+focus on functions this branch changed.
+
+00:00:19.300 --> 00:00:21.790
+The text format makes the results easier to scan.
+
+00:00:22.640 --> 00:00:23.830
+Start with the highest scores.
+
+00:00:24.820 --> 00:00:26.600
+Open those functions and look for
+
+00:00:26.600 --> 00:00:28.760
+branches your tests haven't exercised yet.

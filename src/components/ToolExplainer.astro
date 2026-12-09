@@ -1,0 +1,99 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  steps: string[][];
+}
+
+const { slug, title, steps } = Astro.props;
+const media = `/explainers/${slug}`;
+---
+
+<section class="explainer" aria-labelledby="explainer-title">
+  <p class="eyebrow">Video explainer</p>
+  <h2 id="explainer-title">{title}</h2>
+  <video
+    controls
+    playsinline
+    preload="none"
+    width="1920"
+    height="1080"
+    poster={`${media}.webp`}
+    aria-labelledby="explainer-title"
+  >
+    <source src={`${media}.mp4`} type="video/mp4" />
+    <track kind="captions" src={`${media}.en.vtt`} srclang="en" label="English" />
+    <a href={`${media}.mp4`}>Download the video</a>
+  </video>
+  <details>
+    <summary>Transcript</summary>
+    {steps.map(([heading, detail, narration], index) => (
+      <div>
+        {index > 0 && <h3>{heading}</h3>}
+        <p>{narration}</p>
+        {index > 0 && <pre><code>{detail}</code></pre>}
+      </div>
+    ))}
+  </details>
+</section>
+
+<style>
+  .explainer {
+    margin-block: 0 var(--space-7);
+    padding: var(--space-5);
+    border: var(--border-press);
+    background: var(--paper-cream);
+    box-shadow: var(--shadow-teal);
+  }
+
+  .eyebrow {
+    margin: 0 0 var(--space-2);
+    color: var(--ink-teal-deep);
+    font: 600 var(--text-sm) / var(--leading-mono) var(--font-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0 0 var(--space-4);
+    font: 800 var(--text-heading) / var(--leading-heading) var(--font-display);
+  }
+
+  video {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: var(--border-press);
+    background: var(--paper-base);
+  }
+
+  details {
+    margin-top: var(--space-4);
+  }
+
+  summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--ink-teal-deep);
+    font-weight: 700;
+  }
+
+  details p {
+    max-width: 65ch;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: var(--space-2) var(--space-3);
+    background: var(--paper-warm);
+  }
+
+  @media (max-width: 520px) {
+    .explainer {
+      padding: var(--space-3);
+    }
+  }
+</style>
