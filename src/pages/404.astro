@@ -33,7 +33,7 @@ import Layout from "../layouts/Layout.astro";
           src="/prints/night-shift.webp"
           width="1536"
           height="1024"
-          alt="An engraved moth spreads its patterned wings across a cobalt star chart."
+          alt="An engraved moth spreads its patterned wings across a violet star chart."
           loading="lazy"
         />
         <figcaption>
@@ -99,10 +99,10 @@ import Layout from "../layouts/Layout.astro";
     padding-block: clamp(40px, 7vw, 120px);
   }
   h1 {
-    font: 400 clamp(74px, 9vw, 150px)/0.99 var(--display);
-    text-transform: uppercase;
-    letter-spacing: -0.04em;
+    font: 850 clamp(56px, 7.8vw, 124px)/0.99 var(--font-display);
+    letter-spacing: -0.03em;
     margin: 16px 0;
+    text-shadow: -2px 2px 0 var(--ink-orange);
   }
   .ink-button {
     margin-top: 20px;
@@ -115,33 +115,34 @@ import Layout from "../layouts/Layout.astro";
     display: grid;
     place-items: center;
     aspect-ratio: 1.5;
-    background: var(--paper) url("/prints/paper.png");
-    border: 1px solid var(--line);
+    background: var(--paper-warm) var(--paper-grain);
+    border: var(--border-press);
     overflow: hidden;
+    box-shadow: var(--shadow-violet);
   }
   .wrong-number {
     --offset: 16px;
-    font: 400 clamp(120px, 18vw, 330px)/1 var(--display);
+    font: 900 clamp(120px, 18vw, 330px)/1 var(--font-display);
     letter-spacing: -0.06em;
     text-shadow:
-      var(--offset) -4px var(--red),
-      calc(-1 * var(--offset)) 4px var(--blue);
+      var(--offset) -4px var(--ink-orange),
+      calc(-1 * var(--offset)) 4px var(--ink-teal);
   }
   .register-button {
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    background: var(--paper);
+    background: var(--paper-base);
     border-radius: 50%;
     width: 46px;
     height: 46px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--ink);
+    border: var(--border-press);
   }
   .register-button:hover {
-    color: var(--red);
+    color: var(--ink-teal-deep);
   }
   .proof-foot,
   .night-proof figcaption {
@@ -150,15 +151,18 @@ import Layout from "../layouts/Layout.astro";
     justify-content: space-between;
     gap: 12px;
     padding-block: 10px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--border-press);
   }
   .night-proof img {
     width: 100%;
     height: auto;
+    border: var(--border-press);
+    box-shadow: var(--shadow-violet);
+    mix-blend-mode: multiply;
   }
   .secret-download {
     white-space: nowrap;
-    font: 600 0.78rem var(--mono);
+    font: 600 0.78rem var(--font-mono);
     text-underline-offset: 4px;
   }
   @media (max-width: 650px) {
@@ -171,7 +175,7 @@ import Layout from "../layouts/Layout.astro";
       display: none;
     }
     .misprint-copy h1 {
-      font-size: 16vw;
+      font-size: clamp(2.8rem, 13vw, 5.2rem);
     }
     .wrong-number {
       font-size: 36vw;

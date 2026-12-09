@@ -21,7 +21,6 @@ import tomlLang from "shiki/langs/toml.mjs";
 import tsLang from "shiki/langs/typescript.mjs";
 import yamlLang from "shiki/langs/yaml.mjs";
 import zigLang from "shiki/langs/zig.mjs";
-import tokyoNightTheme from "shiki/themes/tokyo-night.mjs";
 
 export interface SyncedReadmeImage {
   source: string;
@@ -92,7 +91,27 @@ function rewriteReadmeImageSource(
  * markup cannot be smuggled in by README content.
  */
 const highlighter = await getSingletonHighlighter({
-  themes: [tokyoNightTheme],
+  themes: [
+    {
+      name: "risograph",
+      type: "light",
+      colors: { "editor.foreground": "#1a1917", "editor.background": "#faf8f2" },
+      settings: [
+        {
+          scope: ["comment", "punctuation.definition.comment"],
+          settings: { foreground: "#57534c" },
+        },
+        {
+          scope: ["string", "entity.name.function", "markup.inserted"],
+          settings: { foreground: "#005f64" },
+        },
+        {
+          scope: ["keyword", "storage", "constant", "markup.deleted"],
+          settings: { foreground: "#765ba7" },
+        },
+      ],
+    },
+  ],
   langs: [
     bashLang,
     cssLang,
@@ -155,7 +174,7 @@ function highlightCodeBlocks(html: string): string {
       try {
         const highlighted = highlighter.codeToHtml(decodeCodeEntities(code), {
           lang,
-          theme: "tokyo-night",
+          theme: "risograph",
         });
         // The site owns the pre styling; drop shiki's background/foreground.
         const cleaned = highlighted.replace(

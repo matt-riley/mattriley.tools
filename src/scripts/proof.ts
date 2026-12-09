@@ -32,9 +32,17 @@ export function impressions(id: Plate["id"]): Impression[] {
   }));
 }
 
-const paper = "#f4f0e6";
-const ink = "#1c1b17";
-const red = "#d83416";
+const displayFont = "850 75px Fraunces";
+const metadataFont = '400 25px "IBM Plex Mono"';
+const captionFont = '500 27px "IBM Plex Mono"';
+const markerFont = '600 19px "IBM Plex Mono"';
+
+export function loadProofFonts() {
+  return Promise.all(
+    [displayFont, metadataFont, captionFont, markerFont].map((font) => document.fonts.load(font)),
+  );
+}
+
 const targets = [
   [0.23, 0.72],
   [0.57, 0.29],
@@ -51,6 +59,10 @@ export function drawProof(
 ) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+  const palette = getComputedStyle(canvas);
+  const paper = palette.getPropertyValue("--paper-cream").trim();
+  const ink = palette.getPropertyValue("--ink-black").trim();
+  const orange = palette.getPropertyValue("--ink-orange").trim();
   const { width: w, height: h } = canvas;
   const x = 50,
     y = 126,
@@ -60,9 +72,9 @@ export function drawProof(
   ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = ink;
   ctx.textAlign = "left";
-  ctx.font = "36px Anton, sans-serif";
+  ctx.font = "850 36px Fraunces";
   ctx.fillText("UNDER PRESSURE", x, 77);
-  ctx.font = "20px monospace";
+  ctx.font = '400 20px "IBM Plex Mono"';
   ctx.textAlign = "right";
   ctx.fillText("PLATE " + folio, w - x, 75);
   ctx.textAlign = "left";
@@ -84,7 +96,7 @@ export function drawProof(
       const band = x + iw * (n === 1 ? 0.21 : 0.76);
       ctx.fillStyle = paper;
       ctx.fillRect(band, y, 36, ih);
-      ctx.fillStyle = red;
+      ctx.fillStyle = orange;
       ctx.fillRect(band + 14, y, 2, ih);
     }
   } else if (plate.id === "crap") {
@@ -104,14 +116,14 @@ export function drawProof(
         py = y + point[1] * ih;
       const selected = i + 1 === impression.mark;
       ctx.strokeStyle = paper;
-      ctx.fillStyle = selected ? red : ink;
+      ctx.fillStyle = selected ? orange : ink;
       ctx.lineWidth = selected ? 5 : 2;
       ctx.beginPath();
       ctx.arc(px, py, selected ? 29 : 17, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = paper;
-      ctx.font = "bold 19px monospace";
+      ctx.fillStyle = selected ? ink : paper;
+      ctx.font = markerFont;
       ctx.textAlign = "center";
       ctx.fillText(String(i + 1), px, py + 6);
     }
@@ -119,15 +131,15 @@ export function drawProof(
   ctx.restore();
   ctx.fillStyle = ink;
   ctx.textAlign = "left";
-  ctx.font = "75px Anton, sans-serif";
-  ctx.fillText(plate.title.toUpperCase(), x, 952);
-  ctx.font = "italic 32px Georgia, serif";
+  ctx.font = displayFont;
+  ctx.fillText(plate.title, x, 952, iw);
+  ctx.font = captionFont;
   ctx.fillText(plate.id + " / " + plate.medium, x, 1005);
   ctx.fillRect(x, 1043, iw, 2);
-  ctx.font = "25px monospace";
+  ctx.font = metadataFont;
   ctx.fillText(impression.input, x, 1092);
   ctx.fillText(impression.result, x, 1132);
-  ctx.font = "18px monospace";
+  ctx.font = '400 18px "IBM Plex Mono"';
   ctx.textAlign = "right";
   ctx.fillText("MATTRILEY.TOOLS", w - x, h - 30);
 }
