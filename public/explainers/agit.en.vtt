@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.480
+An agent changed a file, and now you
+
+00:00:02.480 --> 00:00:04.170
+need to know which step did it.
+
+00:00:04.640 --> 00:00:06.690
+Agit records the work as it happens.
+
+00:00:07.360 --> 00:00:09.820
+Run agit init in your repository to
+
+00:00:09.820 --> 00:00:11.890
+set up capture for your supported agent.
+
+00:00:12.560 --> 00:00:14.650
+Open the timeline to see recent steps.
+
+00:00:15.340 --> 00:00:17.400
+Then use recall with a file path
+
+00:00:17.400 --> 00:00:19.190
+to find the work that touched it.
+
+00:00:19.620 --> 00:00:21.670
+Pick a step and run agit diff.
+
+00:00:22.320 --> 00:00:24.160
+Now you can see exactly what changed
+
+00:00:24.160 --> 00:00:26.360
+between that step and its parent.
