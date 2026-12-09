@@ -15,7 +15,7 @@ const portraits = [
     title: "Root study",
     medium: "Wood engraving",
     image: "/prints/root-study.webp",
-    alt: "A charcoal engraved oak with bare branches crossing a orange sun.",
+    alt: "A charcoal engraved oak with bare branches crossing an orange sun.",
     description: "Trace a project from its entry point. See which files fall away.",
     note: "Three small TypeScript modules. Change the imports in index.ts to see the unused files reported by Deadwood.",
   },

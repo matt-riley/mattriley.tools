@@ -9,6 +9,14 @@
 }
 
 @font-face {
+  font-family: Fraunces;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Space Grotesk";
   src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")
     format("woff2");
@@ -285,8 +293,8 @@ code {
   font-weight: 900;
   line-height: 0.97;
   text-shadow:
-    2px -1px 0 var(--ink-teal-tint),
-    -2px 2px 0 var(--ink-orange);
+    2px -1px 0 color-mix(in srgb, var(--ink-teal) 28%, transparent),
+    -2px 2px 0 color-mix(in srgb, var(--ink-orange) 25%, transparent);
 }
 
 .type-line {
@@ -322,7 +330,7 @@ code {
   transition:
     transform var(--duration-fast) var(--ease-press),
     box-shadow var(--duration-fast) var(--ease-press),
-    background-color var(--duration-fast);
+    background-color var(--duration-fast) var(--ease-press);
 }
 
 .ink-button {
@@ -341,8 +349,14 @@ code {
 .ink-button span {
   font-size: 1.14em;
 }
-:is(.ink-button, .turns button, .close, .copy-btn):hover {
-  background: var(--paper-warm);
+@media (hover: hover) {
+  :is(.ink-button, .turns button, .close, .copy-btn):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink-black);
+  }
+  :is(.turns button, .close, .copy-btn):hover {
+    background: var(--paper-warm);
+  }
 }
 :is(.ink-button, .turns button, .close, .copy-btn):active {
   transform: translate(2px, 2px);
