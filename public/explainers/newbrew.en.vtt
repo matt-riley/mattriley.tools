@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.990
+Want to see what Homebrew added this week?
+
+00:00:02.680 --> 00:00:04.200
+Newbrew gives you a list of recent
+
+00:00:04.200 --> 00:00:06.610
+formula additions right in your terminal.
+
+00:00:07.280 --> 00:00:09.010
+Set the window to seven days.
+
+00:00:09.720 --> 00:00:12.020
+The list shows names and descriptions so
+
+00:00:12.020 --> 00:00:13.550
+you can see what catches your eye.
+
+00:00:14.220 --> 00:00:16.260
+Move through the list with the arrow keys, and
+
+00:00:16.260 --> 00:00:19.350
+press Enter to open the selected formula's homepage.
+
+00:00:20.000 --> 00:00:23.180
+If you'd rather process that same list in a script, add
+
+00:00:23.180 --> 00:00:26.600
+the JSON flag and pipe the result into your own tool.
