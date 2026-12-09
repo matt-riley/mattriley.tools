@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.290
+Say you need an image of a fox in the snow.
+
+00:00:03.380 --> 00:00:05.100
+Media Creator sends the prompt and
+
+00:00:05.100 --> 00:00:06.750
+saves the result to your disk.
+
+00:00:07.340 --> 00:00:08.970
+Start by listing image models.
+
+00:00:09.720 --> 00:00:12.250
+You can search the catalog without an API key.
+
+00:00:12.900 --> 00:00:15.580
+Once your provider key is set, give generate
+
+00:00:15.580 --> 00:00:18.550
+the model, your prompt and an output path.
+
+00:00:19.280 --> 00:00:20.910
+Open the file when the job finishes.
+
+00:00:21.780 --> 00:00:24.280
+When you switch between Fal and Kie, you
+
+00:00:24.280 --> 00:00:26.920
+can keep the same prompt and output flags.
