@@ -640,7 +640,7 @@ code {
   transform: translateY(-2px);
 }
 .thumb {
-  aspect-ratio: 1.68;
+  aspect-ratio: 1.6;
 }
 .plate-tab {
   position: absolute;
@@ -1091,9 +1091,6 @@ dialog::backdrop {
     top: -13px;
     right: -8px;
   }
-  .cover-art {
-    aspect-ratio: 1.7;
-  }
   .cover figcaption {
     margin-top: 12px;
   }
@@ -1144,7 +1141,7 @@ dialog::backdrop {
   .detail-print {
     float: none;
     width: 100%;
-    aspect-ratio: 2.55;
+    aspect-ratio: 1.65;
     margin: 0 0 13px;
   }
 }
