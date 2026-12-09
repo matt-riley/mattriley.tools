@@ -22,7 +22,6 @@ jobs:
     with:
       install: true
       lint: true
-      test: true
       build: true
       fmt: true
 
@@ -31,6 +30,8 @@ jobs:
     permissions:
       contents: read
       packages: read
+    outputs:
+      playwright-version: ${{ steps.playwright.outputs.version }}
     steps:
       - name: Check out site repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -51,8 +52,6 @@ jobs:
           cache: true
 
       - name: Cache pnpm store
-        # Shares the same key as the reusable ci job so both jobs warm each
-        # other's cache; restores before `mise run install` links the store.
         if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
@@ -67,6 +66,12 @@ jobs:
         env:
           MISE_GITHUB_TOKEN: ${{ github.token }}
         run: mise run install
+
+      - name: Read the locked Playwright version
+        id: playwright
+        run: |
+          version=$(node -p 'require("@playwright/test/package.json").version')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Regenerate site data
         env:
@@ -90,10 +95,38 @@ jobs:
             echo "Generated data files are up to date (ignoring timestamp changes)."
           fi
 
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: generated-data
+    permissions:
+      contents: read
+      packages: read
+    # The versioned image contains both browsers and their Ubuntu packages.
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.generated-data.outputs.playwright-version }}-noble
+    steps:
+      - name: Check out site repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up mise
+        uses: jdx/mise-action@08ae2a091c038e1e05ec6f5115dc5c69d5a2a6b8 # v5
+        with:
+          install: true
+          cache: true
+
+      - name: Install dependencies
+        env:
+          MISE_GITHUB_TOKEN: ${{ github.token }}
+        run: mise run install
+
+      - name: Run unit and mobile layout tests
+        run: pnpm run test && pnpm run test:mobile
+
   deploy:
     permissions:
       contents: read
-    needs: [ci, generated-data]
+    needs: [ci, generated-data, tests]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     uses: matt-riley/matt-riley-ci/.github/workflows/request-app-deploy.yml@8526bf82dbe51e5c0f5db5a2fe7ad09b03a60107 # v4.3.0
     with:

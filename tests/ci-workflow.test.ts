@@ -11,7 +11,7 @@ describe("CI workflow", () => {
     const ci = parse(ciWorkflowSource);
     const sync = parse(syncWorkflowSource).jobs.sync;
     expect(ci.on).toHaveProperty("workflow_dispatch");
-    expect(ci.jobs.deploy.needs).toEqual(["ci", "generated-data"]);
+    expect(ci.jobs.deploy.needs).toEqual(["ci", "generated-data", "tests"]);
     expect(ci.jobs.deploy.if).toBe(
       "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'",
     );
@@ -49,6 +49,28 @@ describe("CI workflow", () => {
     expect(ciWorkflowSource).toContain("packages: read");
     expect(ciWorkflowSource).not.toContain("task-env: |");
     expect(ciWorkflowSource).not.toContain("NODE_AUTH_TOKEN=${{ github.token }}");
+  });
+
+  it("runs Chromium and WebKit tests with the installed Playwright version's image", () => {
+    const { ci, "generated-data": generatedData, tests } = parse(ciWorkflowSource).jobs;
+    expect(ci.with.test).toBeUndefined();
+    expect(generatedData.outputs["playwright-version"]).toBe(
+      "${{ steps.playwright.outputs.version }}",
+    );
+    expect(generatedData.steps).toContainEqual(
+      expect.objectContaining({
+        id: "playwright",
+        run: expect.stringContaining('require("@playwright/test/package.json").version'),
+      }),
+    );
+    expect(tests.needs).toBe("generated-data");
+    expect(tests.container.image).toBe(
+      "mcr.microsoft.com/playwright:v${{ needs.generated-data.outputs.playwright-version }}-noble",
+    );
+    expect(tests.steps).toContainEqual(
+      expect.objectContaining({ run: "pnpm run test && pnpm run test:mobile" }),
+    );
+    expect(miseSource.match(/\[tasks\.install\][\s\S]*?(?=\n\[)/)?.[0]).not.toContain("playwright");
   });
 
   it("writes the package token into user npm config before pnpm install", () => {
