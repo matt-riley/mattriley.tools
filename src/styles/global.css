@@ -149,6 +149,7 @@ p {
 }
 
 .skip:focus {
+  color: var(--ink-black);
   position: fixed;
   inset: 12px auto auto 12px;
   z-index: 20;

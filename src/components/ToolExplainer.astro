@@ -46,14 +46,28 @@ const media = `/explainers/${slug}`;
   for (const chapters of document.querySelectorAll<HTMLElement>(".chapters")) {
     const video = chapters.parentElement!.querySelector("video")!;
     const buttons = [...chapters.querySelectorAll("button")];
-    function highlight(){
-      const current = buttons.filter(b=>Number(b.dataset.start)<=video.currentTime).pop();
-      for(const b of buttons)b.setAttribute("aria-current",String(b===current));
+    function highlight() {
+      // A seek can land on the preceding frame in these 30 fps films.
+      const time = video.currentTime + 1 / 30;
+      const current = buttons.filter(b => Number(b.dataset.start) <= time).pop();
+      for (const b of buttons) b.setAttribute("aria-current", String(b === current));
     }
-    buttons.forEach(b=>b.onclick=()=>{
-      video.currentTime=Number(b.dataset.start);
-      void video.play().catch(()=>{ /* Native controls remain available. */ });
-    });
+
+    let pendingStart: number | undefined;
+    function seek() {
+      if (pendingStart === undefined) return;
+      video.currentTime = pendingStart;
+      pendingStart = undefined;
+    }
+    video.addEventListener("loadedmetadata", seek);
+    for (const button of buttons) {
+      button.onclick = () => {
+        pendingStart = Number(button.dataset.start);
+        if (video.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
+        // Start loading within the user gesture even when metadata is pending.
+        void video.play().catch(() => { /* Native controls remain available. */ });
+      };
+    }
     video.addEventListener("timeupdate",highlight);
     video.addEventListener("seeked",highlight);
     highlight();

@@ -38,7 +38,7 @@ body:has(.catalogue-cover),
 .mast :focus-visible,
 .catalogue-cover :focus-visible,
 .index :focus-visible,
-.detail-page header :focus-visible {
+.detail-page header a:focus-visible {
   outline-color: var(--marker);
 }
 main:has(.catalogue-cover) {

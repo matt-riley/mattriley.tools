@@ -93,3 +93,69 @@ test("cover shortcuts select a collection and focus search", async ({ page }) =>
   await expect(page.locator(".collection:visible")).toHaveCount(1);
   await expect(page.locator("#neovim-plugins")).toBeVisible();
 });
+
+test("skip link has dark text when focused", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".skip").focus();
+  await expect(page.locator(".skip")).toBeFocused();
+  await expect(page.locator(".skip")).toHaveCSS("color", "rgb(26, 25, 23)");
+});
+
+test("install button has a dark keyboard focus ring on paper", async ({ page }) => {
+  await page.goto("/tools/deadwood/");
+  await page.keyboard.press("Tab");
+  const copy = page.locator(".copy-btn").first();
+  await copy.focus();
+  await expect(copy).toHaveCSS("outline-color", "rgb(0, 95, 100)");
+});
+
+test("repeat shortcut returns to the index with the new filter", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-collection="neovim-plugins"]').click();
+  await expect(page.getByRole("searchbox")).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.locator('[data-collection="homebrew-tools"]').click();
+  await expect(page.locator("#collection")).toHaveValue("homebrew-tools");
+  await expect(page.getByRole("searchbox")).toBeInViewport();
+});
+
+test("chapter clicks wait for metadata and only seek to the last selection", async ({ page }) => {
+  await page.goto("/tools/deadwood/");
+  await page.locator(".chapters").waitFor();
+  const seeks = await page.locator("video").evaluate((video: HTMLVideoElement) => {
+    const writes: number[] = [];
+    let ready = false;
+    Object.defineProperties(video, {
+      readyState: { get: () => Number(ready) },
+      currentTime: {
+        set: (value: number) => {
+          writes.push(value);
+        },
+        get: () => 0,
+      },
+      play: { value: async () => {} },
+    });
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".chapters button");
+    buttons[1].click();
+    buttons[2].click();
+    const before = writes.slice();
+    ready = true;
+    video.dispatchEvent(new Event("loadedmetadata"));
+    return { before, writes, target: Number(buttons[2].dataset.start) };
+  });
+  expect(seeks.before).toEqual([]);
+  expect(seeks.writes).toEqual([seeks.target]);
+});
+
+test("chapter highlight tolerates a seek rounded down to the previous frame", async ({ page }) => {
+  await page.goto("/tools/deadwood/");
+  const chapter = page.locator(".chapters button").nth(2);
+  await chapter.waitFor();
+  await chapter.evaluate((button) => {
+    const video = document.querySelector("video")!;
+    const start = Number(button.dataset.start);
+    Object.defineProperty(video, "currentTime", { value: start - 0.015 });
+    video.dispatchEvent(new Event("seeked"));
+  });
+  await expect(chapter).toHaveAttribute("aria-current", "true");
+});

@@ -40,7 +40,8 @@ for (const shortcut of all<HTMLAnchorElement>("[data-collection]")) {
     search.value = "";
     filter.value = shortcut.dataset.collection ?? "";
     filterIndex();
-    location.hash = "index";
+    if (location.hash === "#index") one("#index").scrollIntoView();
+    else location.hash = "index";
     search.focus({ preventScroll: true });
   });
 }
