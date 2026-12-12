@@ -1,4 +1,5 @@
 ---
+import timings from "../../video/explainers/timing.json";
 interface Props {
   slug: string;
   title: string;
@@ -6,6 +7,7 @@ interface Props {
 }
 
 const { slug, title, steps } = Astro.props;
+const starts = timings[slug as keyof typeof timings]?.scenes;
 const media = `/explainers/${slug}`;
 ---
 
@@ -25,19 +27,45 @@ const media = `/explainers/${slug}`;
     <track kind="captions" src={`${media}.en.vtt`} srclang="en" label="English" />
     <a href={`${media}.mp4`}>Download the video</a>
   </video>
+  {starts?.length === steps.length && <div class="chapters" hidden>
+    {steps.map(([heading],i) => <button type="button" data-start={starts[i]}>{String(i+1).padStart(2,"0")} / {i ? heading : "Intro"}</button>)}
+  </div>}
   <details>
     <summary>Transcript</summary>
     {steps.map(([heading, detail, narration], index) => (
       <div>
         {index > 0 && <h3>{heading}</h3>}
         <p>{narration}</p>
-        {index > 0 && <pre><code>{detail}</code></pre>}
+        {index > 0 && <pre tabindex="0"><code>{detail}</code></pre>}
       </div>
     ))}
   </details>
 </section>
 
+<script>
+  for (const chapters of document.querySelectorAll<HTMLElement>(".chapters")) {
+    const video = chapters.parentElement!.querySelector("video")!;
+    const buttons = [...chapters.querySelectorAll("button")];
+    function highlight(){
+      const current = buttons.filter(b=>Number(b.dataset.start)<=video.currentTime).pop();
+      for(const b of buttons)b.setAttribute("aria-current",String(b===current));
+    }
+    buttons.forEach(b=>b.onclick=()=>{
+      video.currentTime=Number(b.dataset.start);
+      void video.play().catch(()=>{ /* Native controls remain available. */ });
+    });
+    video.addEventListener("timeupdate",highlight);
+    video.addEventListener("seeked",highlight);
+    highlight();
+    chapters.hidden=false;
+  }
+</script>
 <style>
+  .chapters:not([hidden]){display:flex;flex-wrap:wrap;background:var(--toner);gap:2px;padding:4px}
+  button{flex:1 1 10rem;text-align:left;border:0;padding:10px;color:var(--paper-base);font:600 .9rem var(--font-mono)}
+  button[aria-current=true]{background:var(--marker);color:var(--toner)}
+  button:focus-visible{outline:2px solid var(--ink-orange);outline-offset:-2px}
+  button:hover{text-decoration:underline}
   .explainer {
     margin-block: 0 var(--space-7);
     padding: var(--space-5);
