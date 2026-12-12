@@ -1,15 +1,19 @@
 ---
+import { Image } from "astro:assets";
+import oak from "../assets/deadwood-oak.png";
+import Instrument from "../components/Instrument.astro";
 import Layout from "../layouts/Layout.astro";
-import PrintRoom from "../components/PrintRoom.astro";
-import { collections, plates } from "../data/exhibition";
+import { collections, featured } from "../data/catalogue";
 import { generatedAt } from "../data/tools.generated";
 import { formatUtcTimestamp } from "../utils/date";
 
 const description =
-  "Explore Matt Riley’s Homebrew tools, Neovim plugins and software templates through interactive print studies, working examples and a searchable index.";
+  "Explore Matt Riley’s Homebrew tools, Neovim plugins and software templates through video explainers and a searchable index.";
 const total = collections.reduce((sum, collection) => sum + collection.entries.length, 0);
 const folio = (n: number) => String(n).padStart(2, "0");
-const cover = plates[0];
+
+const lead = featured.find(p => p.id === "deadwood");
+const stories = featured.filter(p => p !== lead);
 const pageUrl = new URL("/", Astro.site).href;
 const jsonld = {
   "@context": "https://schema.org",
@@ -28,123 +32,30 @@ const jsonld = {
 
 <Layout
   title="Under Pressure"
-  pageTitle="Under Pressure — Software prints by Matt Riley"
+  pageTitle="Under Pressure — Software tools by Matt Riley"
   description={description}
   jsonld={jsonld}
 >
   <main class="wrap">
-    <section class="spread" aria-labelledby="title">
-      <div class="intro">
-        <h1 id="title">
-          <span class="type-line">
-            <b>Under</b>
-          </span>
-          <span class="type-line">
-            <b>
-              Pressure<i>.</i>
-            </b>
-          </span>
-        </h1>
-        <p>A print exhibition of software tools by Matt Riley. Each instrument leaves a different mark.</p>
-        <a class="ink-button" href={cover ? "#plates" : "#index"}>
-          {cover ? "Explore the plates" : "Browse the index"} <span aria-hidden="true">↓</span>
-        </a>
+    <section class="catalogue-cover" aria-labelledby="title">
+      <h1 id="title"><span>Under</span> <span>Pressure</span></h1>
+      <div class="shortcuts">
+        {collections.map(c => <a href={"#" + c.id} data-collection={c.id}>{folio(c.entries.length)} {c.route}</a>)}
       </div>
-      {cover && (
-        <figure class="cover">
-          <div class="cover-frame">
-            <div class="cover-line mono">
-              <span>
-                Fig. <b data-cover-number>01</b>
-              </span>
-              <span data-medium>{cover.medium}</span>
-            </div>
-            <a
-              href={`/${cover.route}/${cover.id}/`}
-              data-cover-link
-              data-open={cover.id}
-              class="cover-art"
-              aria-label={`Explore ${cover.title}`}
-            >
-              <img
-                data-cover-image
-                src={cover.image}
-                alt={cover.alt}
-                width="1536"
-                height="1024"
-                fetchpriority="high"
-              />
-              <i class="ink-pass" aria-hidden="true"></i>
-              <i class="loupe" aria-hidden="true"></i>
-              <span class="proof-tag" data-enhance hidden>
-                Work this plate
-              </span>
-            </a>
-            <i class="corner tl"></i>
-            <i class="corner tr"></i>
-            <i class="corner bl"></i>
-            <i class="corner br"></i>
-          </div>
-          <figcaption>
-            <span class="cover-caption">
-              <em data-cover-title>{cover.title}</em>
-              <span aria-hidden="true"> / </span>
-              <span data-cover-id>{cover.id}</span>
-            </span>
-            <div class="turns" data-enhance hidden>
-              <button data-turn="-1" aria-label="Previous plate">
-                ←
-              </button>
-              <span class="mono">
-                <b data-position>01</b> / {folio(plates.length)}
-              </span>
-              <button data-turn="1" aria-label="Next plate">
-                →
-              </button>
-            </div>
-          </figcaption>
-        </figure>
-      )}
+      {lead && <Image class="oak" src={oak} loading="eager" quality={84} width="1536" height="1024" fetchpriority="high" alt="A photocopied oak with its branching roots exposed." />}
+      <div class="lead">
+        <h2>{lead ? "Deadwood" : "Tool index"}</h2>
+        <p>{lead ? "Find unused files and dependencies in TypeScript, Rust, Go and Lua." : "Independent software by Matt Riley."}</p>
+        <a class="jump" href={lead ? "/tools/deadwood/" : "#index"}>{lead ? "Explore Deadwood" : "Browse the index"} →</a>
+      </div>
     </section>
-    <div class="pressline">
-      <div class="palette">
-        <span>Printer’s palette</span>
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-      </div>
-      <span class="press-edition">An independent web edition</span>
-      <span>
-        Matt Riley <span aria-hidden="true">/</span> Software &amp; print
-      </span>
-    </div>
-    {plates.length > 0 && (
-      <section id="plates" class="plate-section">
-        <div class="section-head">
-          <h2>Selected plates</h2>
-          <span class="section-rule"></span>
-          <span class="section-note">Studies from the collection</span>
-        </div>
-        <div class="plate-grid">
-          {plates.map((p, i) => (
-            <a class="plate-card" href={`/${p.route}/${p.id}/`} data-open={p.id}>
-              <div class="thumb">
-                <img src={p.image} alt={p.alt} width="1536" height="1024" loading="lazy" />
-                <span class="plate-tab">Pl. {folio(i + 1)}</span>
-              </div>
-              <div class="card-heading">
-                <h3>{p.title}</h3>
-              </div>
-              <span class="spec-id">
-                {p.id} <b>·</b> {p.medium}
-              </span>
-              <p>{p.description}</p>
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
+    {stories.length > 0 && <section class="stories" aria-label="Also in this issue">
+      {stories.map(p => <a href={`/${p.route}/${p.id}/`}>
+        <Instrument name={p.id} />
+        <div><small>{p.route === "plugins" ? "Neovim plugin" : "Homebrew tool"}</small><h2>{p.name}</h2>
+        <p>{p.title} ↗</p></div>
+      </a>)}
+    </section>}
     <section id="index" class="index">
       <div class="section-head">
         <h2>Tool index</h2>
@@ -198,8 +109,8 @@ const jsonld = {
       </p>
     </section>
   </main>
-  {cover && <PrintRoom />}
+
   <script>
-    import "../scripts/exhibition";
+    import "../scripts/catalogue";
   </script>
 </Layout>

@@ -1,0 +1,13 @@
+---
+import { getImage } from "astro:assets";
+import instruments from "../data/instruments.json";
+import sheet from "../assets/instruments.png";
+const { name } = Astro.props;
+const [cell, label] = instruments[name as keyof typeof instruments] ?? [];
+const art = await getImage({src:sheet,format:"webp",quality:88});
+---
+{typeof cell === "number" && <span class="instrument" role="img" aria-label={String(label)}
+ style={{backgroundImage:`url(${art.src})`,backgroundPosition:`${cell%3*50}% ${Math.floor(cell/3)*50}%`}}></span>}
+<style>
+.instrument{display:block;aspect-ratio:1;background-size:300% 300%;clip-path:inset(1%);mix-blend-mode:multiply}
+</style>

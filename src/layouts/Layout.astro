@@ -9,6 +9,8 @@ import "@fontsource/ibm-plex-mono/latin-600-italic.css";
 import faviconSvg from "../assets/under-pressure.svg?url";
 import faviconPng from "../assets/under-pressure-32.png?url";
 import "../styles/global.css";
+import "../styles/pressure.css";
+import "@fontsource/ibm-plex-mono/latin-700.css";
 
 interface Props {
   title: string;
@@ -30,7 +32,7 @@ const agentHintHtml = agentHint
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f3eb" />
+    <meta name="theme-color" content="#181817" />
     <link rel="icon" href={faviconPng} sizes="32x32" type="image/png" />
     <link rel="icon" href={faviconSvg} sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -42,7 +44,7 @@ const agentHintHtml = agentHint
       ogImage="https://mattriley.tools/og-default.png"
       ogImageWidth={1200}
       ogImageHeight={630}
-      ogImageAlt="Under Pressure, a print exhibition by Matt Riley"
+      ogImageAlt="Under Pressure, software tools by Matt Riley"
       siteName="mattriley.tools"
       twitter={{ site: "@mattriley" }}
       ogType={ogType}
@@ -61,7 +63,6 @@ const agentHintHtml = agentHint
         </a>
         <span class="mast-rule" aria-hidden="true"></span>
         <nav aria-label="Main navigation">
-          <a href="/#plates">Exhibition</a>
           <a href="/#index">Tool index</a>
           <a href="https://github.com/matt-riley">GitHub</a>
         </nav>
@@ -74,12 +75,22 @@ const agentHintHtml = agentHint
       <a class="brand" href="/">
         <i class="register" aria-hidden="true"></i>mattriley.tools
       </a>
-      <span>Printed on the web by Matt Riley</span>
+      <span>Software by Matt Riley</span>
       <a href="#content">Back to top ↑</a>
     </footer>
     {agentHint && <Fragment set:html={agentHintHtml} />}
     <script>
+      const scrollers = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) target.setAttribute("tabindex", "0");
+          else target.removeAttribute("tabindex");
+        }
+      });
+      document.querySelectorAll(".readme-content pre, .readme-content table").forEach(el => scrollers.observe(el));
       for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+        const label = button.querySelector("[data-copy-label]")!;
+        const defaultLabel = label.textContent;
+        let reset: number;
         button.addEventListener("click", async () => {
           const command = button.dataset.copy!;
           try {
@@ -94,10 +105,11 @@ const agentHintHtml = agentHint
             button.focus();
             if (!copied) return;
           }
-          const label = button.querySelector("[data-copy-label]")!;
+          if (button.dataset.copy !== command) return;
+          window.clearTimeout(reset);
           label.textContent = "Copied";
-          window.setTimeout(() => {
-            label.textContent = "Copy";
+          reset = window.setTimeout(() => {
+            label.textContent = defaultLabel;
           }, 1600);
         });
       }
