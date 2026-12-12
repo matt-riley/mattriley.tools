@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import indexPageSource from "../src/pages/index.astro?raw";
 import generatorSource from "../scripts/generate-tools-data.mjs?raw";
 import templateDetailPageSource from "../src/pages/templates/[slug].astro?raw";
-import { collections, plates } from "../src/data/exhibition";
+import { collections, featured } from "../src/data/catalogue";
 import { templatesGeneratedAt } from "../src/data/templates.generated";
 import { generatedAt, tools } from "../src/data/tools.generated";
 import { plugins, pluginsGeneratedAt } from "../src/data/plugins.generated";
@@ -101,15 +101,16 @@ describe("generated site data", () => {
     expect(templateDetailPageSource).toContain('from "../../data/templates.generated"');
   });
 
-  it("indexes every current collection and links portraits to real entries", () => {
+  it("indexes every current collection and links featured stories to real entries", () => {
     expect(collections.map((c) => c.id)).toEqual([
       "homebrew-tools",
       "neovim-plugins",
       "public-templates",
     ]);
     expect(indexPageSource).toContain("collections.map");
+    expect(featured.length).toBeGreaterThan(0);
     expect(
-      plates.every((p) =>
+      featured.every((p) =>
         collections.some(
           (c) => c.route === p.route && c.entries.some((entry) => entry.slug === p.id),
         ),

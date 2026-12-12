@@ -12,6 +12,6 @@ describe("shared layout wrapper", () => {
 
   it("uses absolute /#chapter links so chrome navigation works from detail pages", () => {
     expect(layoutSource).toContain('href="/#index"');
-    expect(layoutSource).toContain('href="/#plates"');
+    expect(layoutSource).not.toContain('href="/#test-bench"');
   });
 });

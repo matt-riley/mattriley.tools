@@ -1,5 +1,5 @@
 ---
-import { plates } from "../data/exhibition";
+import Instrument from "./Instrument.astro";
 import Layout from "../layouts/Layout.astro";
 import { formatUtcTimestamp } from "../utils/date";
 import { renderReadme, type SyncedReadme } from "../utils/readme";
@@ -46,7 +46,6 @@ const domainLabels: Record<string, string> = {
   plugins: "Neovim Plugin",
   templates: "Public Template",
 };
-const plate = plates.find((p) => p.id === name && p.route === sectionAnchor);
 const domainLabel = domainLabels[sectionAnchor] ?? "Catalog entry";
 
 const breadcrumbList = {
@@ -92,7 +91,7 @@ const combinedJsonld = {
           </a>
 
           <header>
-            {plate && <img class="detail-print" src={plate.image} alt={plate.alt} width="260" height="170" />}
+            <Instrument name={name} />
             <p class="detail-ribbon">{domainLabel}</p>
             <h1 data-reveal>{name}</h1>
             <p class="detail-sub">{subtitle}</p>

@@ -1,11 +1,11 @@
 {
   "name": "mattriley.tools",
   "short_name": "mattriley",
-  "description": "Under Pressure, a print exhibition of software tools by Matt Riley.",
+  "description": "Under Pressure, a catalogue of software tools by Matt Riley.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f3eb",
-  "theme_color": "#f6f3eb",
+  "background_color": "#181817",
+  "theme_color": "#181817",
   "icons": [
     {
       "src": "/apple-touch-icon.png",

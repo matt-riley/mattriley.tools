@@ -1,0 +1,11 @@
+{
+  "agit": [0, "Reel-to-reel tape recorder"],
+  "crap": [1, "Pressure gauge"],
+  "deadwood": [2, "Oak with exposed roots"],
+  "hopt": [3, "Pint surrounded by hops"],
+  "mediacreator": [4, "Movie camera on a tripod"],
+  "newbrew": [5, "Hand-cranked coffee grinder"],
+  "panda": [6, "Panda, a black-and-white cat typing at a computer"],
+  "skill-eval": [7, "Balance scales"],
+  "waystone.nvim": [8, "Compass on a folded map"]
+}

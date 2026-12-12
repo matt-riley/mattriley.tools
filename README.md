@@ -1,6 +1,6 @@
 # mattriley.tools
 
-> Under Pressure is a print exhibition of Matt Riley’s Homebrew tools, Neovim plugins and public templates. Its interactive proofs and searchable index are built with Astro.
+> Under Pressure is a catalogue of Matt Riley’s Homebrew tools, Neovim plugins and public templates. Its video explainers and searchable index are built with Astro.
 
 ## Stack
 

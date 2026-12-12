@@ -7,6 +7,8 @@ for (const path of [
   "/#public-templates",
   "/plugins/slides.nvim/",
   "/tools/deadwood/",
+  "/tools/crap/",
+  "/plugins/waystone.nvim/",
 ]) {
   test(path + " fits the viewport", async ({ page }) => {
     await page.goto(path);
@@ -20,21 +22,31 @@ for (const path of [
   });
 }
 
-test("turn a sheet, work a proof, and pull the selected impression", async ({ page }) => {
+test("featured stories lead directly to the tool index", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Next plate" }).click();
-  await expect(page.locator("[data-cover-id]")).toHaveText("crap");
-  await page.locator("[data-cover-link]").click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await dialog.getByLabel("Test coverage").selectOption("0");
-  await expect(dialog.locator("output")).toHaveText("CRAP score 72.00");
-  const download = page.waitForEvent("download");
-  await dialog.getByRole("button", { name: "Pull a print" }).click();
-  expect((await download).suggestedFilename()).toBe("crap-proof-1.png");
-  await dialog.getByRole("button", { name: "Close print room" }).click();
-  await expect(dialog).not.toBeVisible();
+  expect(await page.locator("main h2").allTextContents()).toEqual([
+    "Deadwood",
+    "CRAP",
+    "Waystone",
+    "Tool index",
+  ]);
+  await expect(page.getByRole("navigation").getByRole("link")).toHaveText(["Tool index", "GitHub"]);
 });
+
+for (const path of ["/tools/deadwood/", "/tools/crap/", "/plugins/waystone.nvim/"]) {
+  test(path + " keeps installation and documentation together", async ({ page }) => {
+    await page.goto(path);
+    expect(await page.getByRole("heading", { name: "Test Bench" }).count()).toBe(0);
+    await expect(page.locator("main header [data-copy]").first()).toBeVisible();
+    if (path.startsWith("/tools/")) {
+      await expect(page.locator("video")).toBeVisible();
+      await expect(page.getByText("Transcript", { exact: true })).toBeVisible();
+    }
+    await expect(page.locator(".readme-content")).toBeVisible();
+    await page.getByRole("navigation").getByRole("link", { name: "Tool index" }).click();
+    await expect(page.getByRole("searchbox")).toBeInViewport();
+  });
+}
 
 test("the index searches and filters, including empty results", async ({ page }) => {
   await page.goto("/#index");
@@ -44,34 +56,106 @@ test("the index searches and filters, including empty results", async ({ page })
   const search = page.getByRole("searchbox");
   await search.fill("waystone");
   await expect(page.locator(".collection:visible .index-row:visible")).toHaveCount(1);
-  await search.fill("no-matching-print");
+  await search.fill("no-matching-tool");
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page.locator(".collection:visible")).toHaveCount(3);
   await page.getByRole("link", { name: /waystone.nvim.*persistent/ }).click();
   await expect(page.locator("h1").first()).toHaveText("waystone.nvim");
 });
 
-test("static exhibition links work without scripting", async ({ browser, baseURL }) => {
+test("featured links work without scripting", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto("/");
-  await page.locator(".plate-card").first().click();
+  await expect(page.getByRole("link", { name: /Calculate code risk/ })).toHaveAttribute(
+    "href",
+    "/tools/crap/",
+  );
+  await expect(page.getByRole("link", { name: /Navigate a project/ })).toHaveAttribute(
+    "href",
+    "/plugins/waystone.nvim/",
+  );
+  await page.getByRole("link", { name: /Explore Deadwood/ }).click();
   await expect(page).toHaveURL(/\/tools\/deadwood\//);
   await context.close();
 });
 
-test("the fourth registration pass uncovers the missing print", async ({ page }) => {
+test("missing pages offer a way back to search", async ({ page }) => {
   await page.goto("/404.html");
-  const mark = page.getByRole("button", { name: "Align the printing plates" });
-  for (let n = 1; n <= 3; n++) {
-    await mark.click();
-    await expect(page.getByRole("status")).toHaveText("Registration pass " + n + " / 4");
-  }
-  await mark.press("Enter");
-  await expect(page.getByText("Night shift", { exact: true })).toBeVisible();
-  const keep = page.getByRole("link", { name: "Keep this print" });
-  await expect(keep).toBeFocused();
-  const download = page.waitForEvent("download");
-  await keep.click();
-  expect((await download).suggestedFilename()).toBe("night-shift-artists-proof.webp");
+  await page.getByRole("link", { name: /Search the tool index/ }).click();
+  await expect(page.getByRole("searchbox")).toBeInViewport();
+});
+
+test("cover shortcuts select a collection and focus search", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-collection="neovim-plugins"]').click();
+  await expect(page.getByRole("searchbox")).toBeFocused();
+  await expect(page.locator(".collection:visible")).toHaveCount(1);
+  await expect(page.locator("#neovim-plugins")).toBeVisible();
+});
+
+test("skip link has dark text when focused", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".skip").focus();
+  await expect(page.locator(".skip")).toBeFocused();
+  await expect(page.locator(".skip")).toHaveCSS("color", "rgb(26, 25, 23)");
+});
+
+test("install button has a dark keyboard focus ring on paper", async ({ page }) => {
+  await page.goto("/tools/deadwood/");
+  await page.keyboard.press("Tab");
+  const copy = page.locator(".copy-btn").first();
+  await copy.focus();
+  await expect(copy).toHaveCSS("outline-color", "rgb(0, 95, 100)");
+});
+
+test("repeat shortcut returns to the index with the new filter", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-collection="neovim-plugins"]').click();
+  await expect(page.getByRole("searchbox")).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.locator('[data-collection="homebrew-tools"]').click();
+  await expect(page.locator("#collection")).toHaveValue("homebrew-tools");
+  await expect(page.getByRole("searchbox")).toBeInViewport();
+});
+
+test("chapter clicks wait for metadata and only seek to the last selection", async ({ page }) => {
+  await page.goto("/tools/deadwood/");
+  await page.locator(".chapters").waitFor();
+  const seeks = await page.locator("video").evaluate((video: HTMLVideoElement) => {
+    const writes: number[] = [];
+    let ready = false;
+    Object.defineProperties(video, {
+      readyState: { get: () => Number(ready) },
+      currentTime: {
+        set: (value: number) => {
+          writes.push(value);
+        },
+        get: () => 0,
+      },
+      play: { value: async () => {} },
+    });
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".chapters button");
+    buttons[1].click();
+    buttons[2].click();
+    const before = writes.slice();
+    ready = true;
+    video.dispatchEvent(new Event("loadedmetadata"));
+    return { before, writes, target: Number(buttons[2].dataset.start) };
+  });
+  expect(seeks.before).toEqual([]);
+  expect(seeks.writes).toEqual([seeks.target]);
+});
+
+test("chapter highlight tolerates a seek rounded down to the previous frame", async ({ page }) => {
+  await page.goto("/tools/deadwood/");
+  const chapter = page.locator(".chapters button").nth(2);
+  await chapter.waitFor();
+  await chapter.evaluate((button) => {
+    const video = document.querySelector("video")!;
+    const start = Number(button.dataset.start);
+    Object.defineProperty(video, "currentTime", { value: start - 0.015 });
+    video.dispatchEvent(new Event("seeked"));
+  });
+  await expect(chapter).toHaveAttribute("aria-current", "true");
 });

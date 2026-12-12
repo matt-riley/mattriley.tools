@@ -15,18 +15,8 @@ if (!Object.hasOwn(stories, slug) || !output) {
 const project = resolve(output);
 const assets = join(project, "assets");
 const timing = timings[slug];
-const { steps, accent } = stories[slug];
-const colours = { teal: "orange", orange: "violet", violet: "teal" };
-const print = {
-  agit: "night-shift",
-  crap: "risk-block",
-  deadwood: "root-study",
-  hopt: "root-study",
-  mediacreator: "night-shift",
-  newbrew: "wayfinding",
-  panda: "wayfinding",
-  "skill-eval": "risk-block",
-};
+const { steps } = stories[slug];
+const [cell] = JSON.parse(readFileSync(join(root, "src/data/instruments.json"), "utf8"))[slug];
 const supports = {
   agit: "Find the recorded step that touched your file.",
   crap: "Review just the functions changed by your branch.",
@@ -51,13 +41,13 @@ const installs = {
 const sources = {
   "gsap.min.js": "node_modules/gsap/dist/gsap.min.js",
   "assets/paper.png": "public/prints/paper.png",
-  "assets/collage.webp": `public/prints/${print[slug]}.webp`,
+  "assets/instruments.png": "src/assets/instruments.png",
   "assets/fraunces.woff2":
     "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",
   "assets/space.woff2":
     "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
   "assets/plex.woff2":
-    "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+    "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-700-normal.woff2",
 };
 mkdirSync(assets, { recursive: true });
 for (const [destination, source] of Object.entries(sources)) {
@@ -79,14 +69,12 @@ function escape(text) {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-const plates = `<div class="ink-fields" data-layout-allow-overlap>
-  <div class="plate plate-a"></div><div class="plate plate-b"></div>
-</div>`;
+const print = `<div class="print ${slug}" style="background-position:${(cell % 3) * 50}% ${Math.floor(cell / 3) * 50}%"></div>`;
 const grain = '<div class="grain" data-layout-allow-overflow></div>';
 
 function mount(lines, isCommand, secondDemo) {
   const panel = `<div class="terminal">
-    <div class="terminal-label">${isCommand ? "Terminal" : slug === "hopt" ? "Keys" : "In the session"}</div>
+    <div class="terminal-label">${isCommand ? "Terminal" : slug === "hopt" || slug === "newbrew" ? "Keys" : "In the session"}</div>
     <div class="terminal-body">${lines
       .split("\n")
       .map((line, index) => {
@@ -110,20 +98,20 @@ const scenes = steps.map(([headline, detail], index) => {
   const attrs = `id="scene-${index}" data-start="${start}" data-duration="${(end - start).toFixed(3)}" data-track-index="1"`;
   if (index === 0) {
     return `<section class="scene clip cover" ${attrs}>
-      ${plates}<img class="print" src="assets/collage.webp" alt="" data-layout-allow-overlap>
-      <div class="sheet"><div class="folio">${slug}</div>
+      ${print}
+      <div class="sheet"><div class="folio">${slug}　/　0${index + 1}</div>
         <h1>${escape(headline)}</h1><p class="dek">${escape(detail)}</p></div>${grain}
     </section>`;
   }
   if (index === steps.length - 1) {
     return `<section class="scene clip result" ${attrs}>
-      ${plates}<div class="sheet"><div class="folio">${slug}</div>
+      <div class="sheet"><div class="folio">${slug}　/　0${index + 1}</div>
         <h2>${escape(headline)}</h2><div class="slip">${escape(detail)}</div>
         <div class="site">${installs[slug]}</div></div>${grain}
     </section>`;
   }
   return `<section class="scene clip demo ${index === 2 ? "alt" : ""}" ${attrs}>
-    <div class="sheet"><div class="folio">${slug}</div><h2>${escape(headline)}</h2>
+    <div class="sheet"><div class="folio">${slug}　/　0${index + 1}</div><h2>${escape(headline)}</h2>
       ${mount(detail, detail.startsWith(slug), index === 2)}
       ${index === 2 && slug !== "hopt" ? `<div class="guide">${supports[slug]}</div>` : ""}</div>${grain}
   </section>`;
@@ -134,7 +122,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="press.css">
 <script src="gsap.min.js"></script></head><body>
 <main id="explainer" data-composition-id="explainer" data-start="0" data-width="1920" data-height="1080"
-  data-duration="${timing.duration}" data-fps="30" style="--spot:var(--ink-${accent});--second:var(--ink-${colours[accent]})">
+  data-duration="${timing.duration}" data-fps="30" >
 ${scenes.join("\n")}
 <audio class="clip" id="maya" src="assets/narration.mp3" data-start="0" data-duration="${timing.audio}" data-track-index="2"></audio>
 <audio class="clip" id="press-sound" src="assets/press.wav" data-start="0" data-duration="${timing.duration}" data-track-index="3"></audio>
@@ -143,8 +131,8 @@ ${scenes.join("\n")}
   window.__timelines = window.__timelines || {};
   const timeline = gsap.timeline({ paused: true });
   const register = "power4.out";
-  timeline.from("#scene-0 .plate-a", { x: -8, y: 6, duration: .27, ease: register }, 0);
-  timeline.from("#scene-0 .plate-b", { x: 7, y: -4, duration: .30, ease: register }, 0);
+  timeline.from("#scene-0 .print", { x: 65, rotation: 5, duration: .5, ease: register }, 0);
+  timeline.from("#scene-0 h1", { x: -50, rotation: -5, duration: .4, ease: register }, 0);
   const sceneStarts = ${JSON.stringify(timing.scenes)};
   for (const [index, start] of sceneStarts.entries()) {
     const selector = "#scene-" + index;
@@ -152,10 +140,10 @@ ${scenes.join("\n")}
       timeline.from(selector + " .terminal", { y: 8, duration: .23, ease: register }, start);
       timeline.from(selector + " .line", { opacity: 0, x: -8, duration: .22, stagger: .22, ease: register }, start + .20);
     }
-    const length = (sceneStarts[index + 1] ?? ${timing.duration}) - start;
-    timeline.to(selector + " .grain", { x: 2, y: -2, duration: .25, repeat: Math.max(0, Math.floor(length / .25) - 1), yoyo: true, ease: "steps(2)" }, start);
+    timeline.from(selector + " .folio", {scaleX:.7, transformOrigin:"left", duration:.25, ease:register},start);
   }
   timeline.from("#scene-3 .slip", { x: -8, y: -5, duration: .28, ease: register }, sceneStarts[3]);
+  timeline.to({}, {duration:.01}, ${timing.duration}-.01);
   window.__timelines.explainer = timeline;
 </script>
 </body></html>\n`;
