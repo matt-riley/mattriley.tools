@@ -26,7 +26,10 @@ const jsonld = {
 
 <CatalogDetail
   title={formatSeoTitle(plugin.name, "Neovim Plugin")}
-  description={formatSeoDescription(plugin.description, `${plugin.name} ${plugin.version} — Neovim plugin on mattriley.tools.`)}
+  description={formatSeoDescription(
+    plugin.description,
+    `${plugin.name} ${plugin.version} — Neovim plugin on mattriley.tools.`,
+  )}
   agentHint={[
     `This is the detail page for the ${plugin.name} Neovim plugin.`,
     "Repository metadata comes from GitHub and install snippets are generated for lazy.nvim and vim.pack.",
@@ -45,11 +48,21 @@ const jsonld = {
   ogType="article"
 >
   <Fragment slot="metadata">
-    <div><span class="key">Version:</span> <span class="value">{plugin.version}</span></div>
-    <div><span class="key">Language:</span> <span class="value">{plugin.language ?? "Unknown"}</span></div>
-    <div><span class="key">Topics:</span> <span class="value">{Number(plugin.topics.length)}</span></div>
+    <div>
+      <span class="key">Version:</span> <span class="value">{plugin.version}</span>
+    </div>
+    <div>
+      <span class="key">Language:</span> <span class="value">{plugin.language ?? "Unknown"}</span>
+    </div>
+    <div>
+      <span class="key">Topics:</span> <span class="value">{Number(plugin.topics.length)}</span>
+    </div>
     {plugin.homepage && (
-      <div><a href={plugin.homepage} target="_blank" rel="noopener noreferrer">Homepage</a></div>
+      <div>
+        <a href={plugin.homepage} target="_blank" rel="noopener noreferrer">
+          Homepage
+        </a>
+      </div>
     )}
   </Fragment>
 
@@ -57,7 +70,9 @@ const jsonld = {
     <div class="install-panel">
       <p class="install-label">Install (lazy.nvim):</p>
       <div class="install-block">
-        <span class="prompt" aria-hidden="true">$</span>
+        <span class="prompt" aria-hidden="true">
+          $
+        </span>
         <code>{plugin.lazyInstallSnippet}</code>
         <button
           class="copy-btn"
@@ -73,7 +88,9 @@ const jsonld = {
     <div class="install-panel">
       <p class="install-label">Install (vim.pack):</p>
       <div class="install-block">
-        <span class="prompt" aria-hidden="true">$</span>
+        <span class="prompt" aria-hidden="true">
+          $
+        </span>
         <code>{plugin.vimPackInstallSnippet}</code>
         <button
           class="copy-btn"

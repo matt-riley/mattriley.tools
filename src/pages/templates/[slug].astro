@@ -25,7 +25,10 @@ const jsonld = {
 
 <CatalogDetail
   title={formatSeoTitle(template.name, "Public Template")}
-  description={formatSeoDescription(template.description, `Use ${template.name} as a starting point for your next project on mattriley.tools.`)}
+  description={formatSeoDescription(
+    template.description,
+    `Use ${template.name} as a starting point for your next project on mattriley.tools.`,
+  )}
   agentHint={[
     `This is the detail page for the ${template.name} public template repository.`,
     "Repository metadata comes from GitHub and the README is synced into this static site when available.",
@@ -44,11 +47,21 @@ const jsonld = {
   ogType="article"
 >
   <Fragment slot="metadata">
-    <div><span class="key">Language:</span> <span class="value">{template.language ?? "Unknown"}</span></div>
-    <div><span class="key">Topics:</span> <span class="value">{Number(template.topics.length)}</span></div>
-    <div><span class="key">Repository:</span> <span class="value">{template.repository}</span></div>
+    <div>
+      <span class="key">Language:</span> <span class="value">{template.language ?? "Unknown"}</span>
+    </div>
+    <div>
+      <span class="key">Topics:</span> <span class="value">{Number(template.topics.length)}</span>
+    </div>
+    <div>
+      <span class="key">Repository:</span> <span class="value">{template.repository}</span>
+    </div>
     {template.homepage && (
-      <div><a href={template.homepage} target="_blank" rel="noopener noreferrer">Homepage</a></div>
+      <div>
+        <a href={template.homepage} target="_blank" rel="noopener noreferrer">
+          Homepage
+        </a>
+      </div>
     )}
   </Fragment>
 </CatalogDetail>
