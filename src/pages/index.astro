@@ -12,8 +12,8 @@ const description =
 const total = collections.reduce((sum, collection) => sum + collection.entries.length, 0);
 const folio = (n: number) => String(n).padStart(2, "0");
 
-const lead = featured.find(p => p.id === "deadwood");
-const stories = featured.filter(p => p !== lead);
+const lead = featured.find((p) => p.id === "deadwood");
+const stories = featured.filter((p) => p !== lead);
 const pageUrl = new URL("/", Astro.site).href;
 const jsonld = {
   "@context": "https://schema.org",
@@ -38,24 +38,54 @@ const jsonld = {
 >
   <main class="wrap">
     <section class="catalogue-cover" aria-labelledby="title">
-      <h1 id="title"><span>Under</span> <span>Pressure</span></h1>
+      <h1 id="title">
+        <span>Under</span> <span>Pressure</span>
+      </h1>
       <div class="shortcuts">
-        {collections.map(c => <a href={"#" + c.id} data-collection={c.id}>{folio(c.entries.length)} {c.route}</a>)}
+        {collections.map((c) => (
+          <a href={"#" + c.id} data-collection={c.id}>
+            {folio(c.entries.length)} {c.route}
+          </a>
+        ))}
       </div>
-      {lead && <Image class="oak" src={oak} loading="eager" quality={84} width="1536" height="1024" fetchpriority="high" alt="A photocopied oak with its branching roots exposed." />}
+      {lead && (
+        <Image
+          class="oak"
+          src={oak}
+          loading="eager"
+          quality={84}
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          alt="A photocopied oak with its branching roots exposed."
+        />
+      )}
       <div class="lead">
         <h2>{lead ? "Deadwood" : "Tool index"}</h2>
-        <p>{lead ? "Find unused files and dependencies in TypeScript, Rust, Go and Lua." : "Independent software by Matt Riley."}</p>
-        <a class="jump" href={lead ? "/tools/deadwood/" : "#index"}>{lead ? "Explore Deadwood" : "Browse the index"} →</a>
+        <p>
+          {lead
+            ? "Find unused files and dependencies in TypeScript, Rust, Go and Lua."
+            : "Independent software by Matt Riley."}
+        </p>
+        <a class="jump" href={lead ? "/tools/deadwood/" : "#index"}>
+          {lead ? "Explore Deadwood" : "Browse the index"} →
+        </a>
       </div>
     </section>
-    {stories.length > 0 && <section class="stories" aria-label="Also in this issue">
-      {stories.map(p => <a href={`/${p.route}/${p.id}/`}>
-        <Instrument name={p.id} />
-        <div><small>{p.route === "plugins" ? "Neovim plugin" : "Homebrew tool"}</small><h2>{p.name}</h2>
-        <p>{p.title} ↗</p></div>
-      </a>)}
-    </section>}
+    {stories.length > 0 && (
+      <section class="stories" aria-label="Also in this issue">
+        {stories.map((p) => (
+          <a href={`/${p.route}/${p.id}/`}>
+            <Instrument name={p.id} />
+            <div>
+              <small>{p.route === "plugins" ? "Neovim plugin" : "Homebrew tool"}</small>
+              <h2>{p.name}</h2>
+              <p>{p.title} ↗</p>
+            </div>
+          </a>
+        ))}
+      </section>
+    )}
     <section id="index" class="index">
       <div class="section-head">
         <h2>Tool index</h2>
@@ -91,7 +121,9 @@ const jsonld = {
             <a class="index-row" href={`/${c.route}/${entry.slug}/`}>
               <strong>{entry.name}</strong>
               <span>{entry.description}</span>
-              <small class="version">{"version" in entry ? "v" + entry.version : entry.language}</small>
+              <small class="version">
+                {"version" in entry ? "v" + entry.version : entry.language}
+              </small>
             </a>
           ))}
           {!Number(c.entries.length) && <p>No published entries yet.</p>}

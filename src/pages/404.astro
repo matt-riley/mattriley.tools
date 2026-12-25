@@ -1,16 +1,31 @@
 ---
 import Layout from "../layouts/Layout.astro";
 ---
-<Layout title="Page not found" description="Find Matt Riley’s command-line tools, Neovim plugins and software templates in the tool index." noindex={true}>
+
+<Layout
+  title="Page not found"
+  description="Find Matt Riley’s command-line tools, Neovim plugins and software templates in the tool index."
+  noindex={true}
+>
   <main class="wrap missing">
     <span class="mono">404 / Page not found</span>
     <h1>Lost your way?</h1>
     <p>This address doesn’t match a page in the catalogue.</p>
-    <a class="jump" href="/#index">Search the tool index →</a>
+    <a class="jump" href="/#index">
+      Search the tool index →
+    </a>
   </main>
 </Layout>
 <style>
-.missing{padding:12vh 0}
-h1{font:700 clamp(2.5rem,8vw,7rem)/1.1 var(--font-mono);letter-spacing:-.07em;margin:.25em 0}
-p{margin-bottom:2em}
+  .missing {
+    padding: 12vh 0;
+  }
+  h1 {
+    font: 700 clamp(2.5rem, 8vw, 7rem)/1.1 var(--font-mono);
+    letter-spacing: -0.07em;
+    margin: 0.25em 0;
+  }
+  p {
+    margin-bottom: 2em;
+  }
 </style>

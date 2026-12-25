@@ -32,7 +32,10 @@ const jsonld = {
 
 <CatalogDetail
   title={formatSeoTitle(tool.name, "Homebrew Tool")}
-  description={formatSeoDescription(tool.description, `Install ${tool.name} with ${tool.installCommand}.`)}
+  description={formatSeoDescription(
+    tool.description,
+    `Install ${tool.name} with ${tool.installCommand}.`,
+  )}
   agentHint={[
     `This is the detail page for the ${tool.name} Homebrew tool.`,
     "Formula metadata is the source of truth for version, install command, binaries, and platform support.",
@@ -51,16 +54,31 @@ const jsonld = {
   ogType="article"
 >
   <Fragment slot="explainer">
-    {explainer && <ToolExplainer slug={tool.slug} title={explainer.title} steps={explainer.steps} />}
+    {explainer && (
+      <ToolExplainer slug={tool.slug} title={explainer.title} steps={explainer.steps} />
+    )}
   </Fragment>
 
   <Fragment slot="metadata">
-    <div><span class="key">Version:</span> <span class="value">{tool.version}</span></div>
-    <div><span class="key">Binaries:</span> <span class="value">{Number(tool.binaryNames.length)}</span></div>
-    <div><span class="key">Platforms:</span> <span class="value">{Number(tool.platforms.length)}</span></div>
-    <div><span class="key">License:</span> <span class="value">{tool.license ?? "Undeclared"}</span></div>
+    <div>
+      <span class="key">Version:</span> <span class="value">{tool.version}</span>
+    </div>
+    <div>
+      <span class="key">Binaries:</span>{" "}
+      <span class="value">{Number(tool.binaryNames.length)}</span>
+    </div>
+    <div>
+      <span class="key">Platforms:</span> <span class="value">{Number(tool.platforms.length)}</span>
+    </div>
+    <div>
+      <span class="key">License:</span> <span class="value">{tool.license ?? "Undeclared"}</span>
+    </div>
     {tool.homepage && (
-      <div><a href={tool.homepage} target="_blank" rel="noopener noreferrer">Homepage</a></div>
+      <div>
+        <a href={tool.homepage} target="_blank" rel="noopener noreferrer">
+          Homepage
+        </a>
+      </div>
     )}
   </Fragment>
 
@@ -68,7 +86,9 @@ const jsonld = {
     <div class="install-panel">
       <p class="install-label">Install</p>
       <div class="install-block">
-        <span class="prompt" aria-hidden="true">$</span>
+        <span class="prompt" aria-hidden="true">
+          $
+        </span>
         <code>{tool.installCommand}</code>
         <button
           class="copy-btn"

@@ -27,9 +27,15 @@ const media = `/explainers/${slug}`;
     <track kind="captions" src={`${media}.en.vtt`} srclang="en" label="English" />
     <a href={`${media}.mp4`}>Download the video</a>
   </video>
-  {starts?.length === steps.length && <div class="chapters" hidden>
-    {steps.map(([heading],i) => <button type="button" data-start={starts[i]}>{String(i+1).padStart(2,"0")} / {i ? heading : "Intro"}</button>)}
-  </div>}
+  {starts?.length === steps.length && (
+    <div class="chapters" hidden>
+      {steps.map(([heading], i) => (
+        <button type="button" data-start={starts[i]}>
+          {String(i + 1).padStart(2, "0")} / {i ? heading : "Intro"}
+        </button>
+      ))}
+    </div>
+  )}
   <details>
     <summary>Transcript</summary>
     {steps.map(([heading, detail, narration], index) => (
@@ -49,7 +55,7 @@ const media = `/explainers/${slug}`;
     function highlight() {
       // A seek can land on the preceding frame in these 30 fps films.
       const time = video.currentTime + 1 / 30;
-      const current = buttons.filter(b => Number(b.dataset.start) <= time).pop();
+      const current = buttons.filter((b) => Number(b.dataset.start) <= time).pop();
       for (const b of buttons) b.setAttribute("aria-current", String(b === current));
     }
 
@@ -65,21 +71,44 @@ const media = `/explainers/${slug}`;
         pendingStart = Number(button.dataset.start);
         if (video.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
         // Start loading within the user gesture even when metadata is pending.
-        void video.play().catch(() => { /* Native controls remain available. */ });
+        void video.play().catch(() => {
+          /* Native controls remain available. */
+        });
       };
     }
-    video.addEventListener("timeupdate",highlight);
-    video.addEventListener("seeked",highlight);
+    video.addEventListener("timeupdate", highlight);
+    video.addEventListener("seeked", highlight);
     highlight();
-    chapters.hidden=false;
+    chapters.hidden = false;
   }
 </script>
 <style>
-  .chapters:not([hidden]){display:flex;flex-wrap:wrap;background:var(--toner);gap:2px;padding:4px}
-  button{flex:1 1 10rem;text-align:left;border:0;padding:10px;color:var(--paper-base);font:600 .9rem var(--font-mono)}
-  button[aria-current=true]{background:var(--marker);color:var(--toner)}
-  button:focus-visible{outline:2px solid var(--ink-orange);outline-offset:-2px}
-  button:hover{text-decoration:underline}
+  .chapters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--toner);
+    gap: 2px;
+    padding: 4px;
+  }
+  button {
+    flex: 1 1 10rem;
+    text-align: left;
+    border: 0;
+    padding: 10px;
+    color: var(--paper-base);
+    font: 600 0.9rem var(--font-mono);
+  }
+  button[aria-current="true"] {
+    background: var(--marker);
+    color: var(--toner);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--ink-orange);
+    outline-offset: -2px;
+  }
+  button:hover {
+    text-decoration: underline;
+  }
   .explainer {
     margin-block: 0 var(--space-7);
     padding: var(--space-5);
