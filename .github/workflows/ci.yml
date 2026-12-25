@@ -18,7 +18,7 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}:${{ github.ref }}:ci
       cancel-in-progress: true
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@480e0209d39349b304772856be911b9479237c9f # v4.3.0
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@73f1684bb6cf66addb5e70c3985271385ef83468 # v4.3.0
     with:
       install: true
       lint: true
@@ -128,7 +128,7 @@ jobs:
       contents: read
     needs: [ci, generated-data, tests]
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-    uses: matt-riley/matt-riley-ci/.github/workflows/request-app-deploy.yml@480e0209d39349b304772856be911b9479237c9f # v4.3.0
+    uses: matt-riley/matt-riley-ci/.github/workflows/request-app-deploy.yml@73f1684bb6cf66addb5e70c3985271385ef83468 # v4.3.0
     with:
       dispatch-app-id: ${{ vars.INFRA_DISPATCH_APP_ID }}
       app: mattriley-tools
